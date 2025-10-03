@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loja de Celulares — SuperOfertas</title>
+<style>
+  /* === Estética geral === */
+  :root{
+    --bg:#071024; --card:#ffffffee; --muted:#0b2236; --accent:#ffb703; --accent-2:#fb8500;
+    --glass: rgba(255,255,255,0.06);
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;color:#07203a;
+    background: radial-gradient(1200px 500px at 10% 20%, rgba(255,183,3,0.12), transparent 10%),
+                radial-gradient(900px 400px at 90% 80%, rgba(251,133,0,0.10), transparent 15%),
+                linear-gradient(180deg,#ffffff 0%, #f6fbff 100%);
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* Animated hero background (subtle moving waves) */
+  .hero{
+    position:relative; overflow:hidden; padding:36px 18px 18px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:18px;
+  }
+  .hero .left{max-width:640px}
+  .tag{
+    display:inline-block;padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));
+    color:#07203a;font-weight:700;margin-bottom:12px;box-shadow:0 8px 30px rgba(251,133,0,0.12);
+  }
+  h1{margin:0;font-size:2.1rem;line-height:1.02;color:#07203a}
+  p.lead{margin:8px 0 12px;color:#184a64}
+
+  /* Call-to-action buttons */
+  .cta{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{
+    background:var(--accent); color:#07203a; border:none;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer;
+    box-shadow:0 10px 30px rgba(255,177,3,0.12);
+  }
+  .btn.ghost{background:transparent;border:2px solid rgba(7,32,58,0.06);color:#07203a;padding:8px 12px}
+
+  /* Attention-grabbing visual on right: floating phone silhouettes */
+  .visual{width:320px;height:180px;position:relative;display:grid;place-items:center}
+  .phone{
+    width:220px;height:120px;border-radius:18px;background:linear-gradient(180deg,#fff,#fafafa);
+    box-shadow: 0 18px 40px rgba(7,32,58,0.08), 0 2px 8px rgba(7,32,58,0.06);
+    transform: rotate(-8deg); position:relative; z-index:2; display:flex;align-items:center;justify-content:center;
+    font-weight:800;color:var(--muted); font-size:.95rem;
+  }
+  .spark{position:absolute;left:-20px;top:8px;width:120px;height:120px;border-radius:50%;
+    background:linear-gradient(90deg, rgba(255,183,3,0.18), rgba(251,133,0,0.12));
+    filter: blur(18px); animation:float 6s linear infinite;}
+  .spark.s2{left:auto;right:-30px;top:40px;width:160px;height:160px;animation-duration:8s}
+  @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+
+  /* Layout */
+  .container{max-width:1100px;margin:0 auto;padding:12px}
+  .main-grid{display:grid;grid-template-columns:1fr 380px;gap:18px;margin-top:18px}
+  @media(max-width:980px){ .hero{flex-direction:column;align-items:flex-start}.visual{order:-1}.main-grid{grid-template-columns:1fr} }
+
+  /* Cards, products */
+  .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 8px 30px rgba(7,32,58,0.04)}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .search{flex:1;display:flex;gap:8px}
+  .input{padding:10px;border-radius:10px;border:1px solid #e6eef6;flex:1}
+  .products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .product{border-radius:12px;padding:12px;border:1px solid #eef6fb;background:linear-gradient(180deg,#fff,#fbfeff);display:flex;flex-direction:column;gap:8px}
+  .product .thumb{height:120px;border-radius:10px;background:linear-gradient(180deg,#f6f9ff,#fff);display:grid;place-items:center;font-weight:800;color:#184a64}
+  .price{font-weight:800;font-size:1.05rem;color:#07203a}
+  .muted{color:#3b6b80;font-size:.95rem}
+
+  /* cart (aside) */
+  aside.cart{position:sticky;top:18px}
+  .cart-list{max-height:360px;overflow:auto;margin-top:10px}
+  .cart-item{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px dashed rgba(7,32,58,0.04)}
+  .small{font-size:.88rem;color:#2b4f5f}
+
+  /* footer */
+  footer{margin:20px 0;text-align:center;color:#184a64;font-size:.92rem}
+
+  /* utilities */
+  .badge{display:inline-block;padding:6px 8px;border-radius:999px;background:#eaf8ff;color:#016178;font-weight:700;font-size:.85rem}
+  .price-old{color:#7b9aa8;text-decoration:line-through;font-weight:600;font-size:.9rem}
+  .highlight{background:linear-gradient(90deg,#fff8e1,#fff);padding:6px;border-radius:8px}
+</style>
+</head>
+<body>
+  <div class="hero container">
+    <div class="left">
+      <div class="tag">MegaPromo • Entrega rápida</div>
+      <h1>Loja Celulares 360 — Todos os modelos, ofertas imperdíveis</h1>
+      <p class="lead">Smartphones novos, seminovos e acessórios. Preços competitivos, opções de parcelamento e garantia. Compre direto, rápido e com segurança.</p>
+      <div style="margin-top:12px" class="cta">
+        <button class="btn" onclick="document.getElementById('produtos').scrollIntoView({behavior:'smooth'})">Ver Produtos</button>
+        <button class="btn ghost" onclick="document.getElementById('cartBtn').scrollIntoView({behavior:'smooth'})">Ir para Carrinho</button>
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(7,32,58,0.04)">
+          <div class="badge">Pag.: até 12x</div>
+          <div class="small" style="margin-left:6px">Parcelas sem juros em cartões selecionados</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="visual">
+      <div class="spark"></div>
+      <div class="spark s2"></div>
+      <div class="phone">OFERTAS DO DIA<br><small style="font-weight:600;color:#0b3b4a">Até 30% OFF</small></div>
+    </div>
+  </div>
+
+  <main class="container main-grid">
+    <!-- PRODUTOS -->
+    <section class="card" id="produtos">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <h2 style="margin:0">Produtos</h2>
+        <div class="small">Filtre, busque e escolha</div>
+      </div>
+
+      <div class="filters" style="margin-top:12px">
+        <div class="search" style="flex:1">
+          <input id="searchInput" class="input" placeholder="Buscar por modelo, marca ou característica">
+          <select id="filterPrice" class="input" style="width:200px">
+            <option value="all">Todos os preços</option>
+            <option value="0-999">Até R$ 999</option>
+            <option value="1000-1999">R$ 1.000 — R$ 1.999</option>
+            <option value="2000-3999">R$ 2.000 — R$ 3.999</option>
+            <option value="4000+">R$ 4.000+</option>
+          </select>
+        </div>
+        <button class="btn ghost" id="clearFilters">Limpar</button>
+      </div>
+
+      <div class="products" id="productsGrid"></div>
+    </section>
+
+    <!-- CARRINHO / AÇÕES -->
+    <aside class="card cart" id="cartBtn">
+      <h3 style="margin:0">Carrinho</h3>
+      <div class="small">Itens adicionados são salvos no seu navegador</div>
+      <div class="cart-list" id="cartList"><em class="small">Carrinho vazio</em></div>
+
+      <div style="margin-top:12px">
+        <div class="small">Total:</div>
+        <div style="font-size:1.2rem;font-weight:800" id="totalPrice">R$ 0,00</div>
+      </div>
+
+      <div style="margin-top:12px">
+        <label class="small">Seu nome (opcional)</label>
+        <input id="customerName" class="input" placeholder="Ex: Carlos" style="margin-top:6px">
+        <label class="small" style="margin-top:8px;display:block">Observação / Endereço</label>
+        <input id="customerNote" class="input" placeholder="Ex: Entrega após 18h" style="margin-top:6px">
+      </div>
+
+      <div class="controls" style="margin-top:12px">
+        <button class="btn" id="checkoutBtn">Finalizar (WhatsApp)</button>
+        <button class="btn ghost" id="clearCartBtn">Limpar</button>
+        <button class="btn ghost" id="downloadHtmlBtn">Baixar HTML</button>
+      </div>
+
+      <div style="margin-top:12px" class="small">
+        Parcelamento rápido:
+        <ul style="margin:6px 0 0 16px;padding:0">
+          <li>3x, 6x, 12x — cálculo aproximado exibido no produto</li>
+        </ul>
+      </div>
+
+      <div style="margin-top:12px" class="card" id="contactCard">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="small">WhatsApp do vendedor</div>
+            <a id="whatsLink" href="#" target="_blank" rel="noopener" style="font-weight:800;color:#074a59;display:block;margin-top:6px">Abrir WhatsApp</a>
+          </div>
+          <div>
+            <div class="small">Tel</div>
+            <a id="telLink" href="tel:+550000000000" style="font-weight:700;color:#074a59">+55 (00) 0000-0000</a>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <footer class="container">
+    <div class="small">© Loja Celulares 360 — Arquivo único. Guarde este arquivo e faça backups (pendrive / Drive / GitHub Pages).</div>
+  </footer>
+
+<script>
+/* ============================
+ Configure seu número WhatsApp
+ ============================
+ Coloque seu número no formato internacional (55 + DDD + número),
+ sem espaços ou símbolos. Ex: 5511999998888
+*/
+const WHATS_NUMBER = "550000000000"; // <-- COLOQUE SEU NÚMERO AQUI
+
+/* === Produtos de exemplo (personalize) ===
+   id, marca, modelo, preco (Number em reais), estoque, destaque (boolean)
+*/
+const PRODUCTS = [
+  {id:'c1',brand:'Apple',model:'iPhone 15 Pro',price:8999.00,stock:5,highlight:true},
+  {id:'c2',brand:'Samsung',model:'Galaxy S24 Ultra',price:7499.00,stock:6,highlight:true},
+  {id:'c3',brand:'Xiaomi',model:'Redmi Note 13',price:1499.90,stock:12,highlight:false},
+  {id:'c4',brand:'Motorola',model:'Edge 40',price:2199.50,stock:8,highlight:false},
+  {id:'c5',brand:'OnePlus',model:'11R',price:2599.00,stock:4,highlight:false},
+  {id:'c6',brand:'Google',model:'Pixel 8',price:3999.00,stock:3,highlight:false},
+  {id:'c7',brand:'Samsung',model:'Galaxy A54',price:1699.00,stock:10,highlight:false},
+  {id:'c8',brand:'POCO',model:'F5',price:1999.00,stock:7,highlight:false}
+];
+
+/* === Estado e utilitários === */
+const STORAGE_KEY = 'celulares360_cart_v1';
+let cart = [];
+
+function br(n){ // formata para R$ 1.234,56
+  return n.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+}
+
+/* Render de produtos */
+const productsGrid = document.getElementById('productsGrid');
+function renderProducts(list){
+  productsGrid.innerHTML = '';
+  list.forEach(p=>{
+    const div = document.createElement('div'); div.className='product';
+    const installment3 = (p.price/3);
+    const installment6 = (p.price/6);
+    const installment12 = (p.price/12);
+    div.innerHTML = `
+      <div class="thumb">${p.brand} <div style="font-size:.75rem;color:#0b3b4a;margin-top:6px">${p.model}</div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div class="price">R$ ${br(p.price)}</div>
+          <div class="muted">Estoque: ${p.stock}</div>
+        </div>
+        <div style="text-align:right">
+          ${p.highlight?'<div class="badge">TOP</div>':''}
+          <div style="margin-top:8px;font-size:.85rem;color:#0b3b4a">ou ${(3)}x de R$ ${br(installment3)}</div>
+          <div style="font-size:.78rem;color:#2b4f5f">6x R$ ${br(installment6)} • 12x R$ ${br(installment12)}</div>
+        </div>
+      </div>
+      <div style="margin-top:10px;display:flex;gap:8px;justify-content:space-between">
+        <button onclick="addToCart('${p.id}')">Adicionar</button>
+        <button class="btn ghost" onclick="viewDetails('${p.id}')">Detalhes</button>
+      </div>
+    `;
+    productsGrid.appendChild(div);
+  });
+}
+
+/* Buscar / Filtrar */
+document.getElementById('searchInput').addEventListener('input', ()=> applyFilters());
+document.getElementById('filterPrice').addEventListener('change', ()=> applyFilters());
+document.getElementById('clearFilters').addEventListener('click', ()=>{
+  document.getElementById('searchInput').value='';
+  document.getElementById('filterPrice').value='all';
+  applyFilters();
+});
+
+function applyFilters(){
+  const q = document.getElementById('searchInput').value.trim().toLowerCase();
+  const price = document.getElementById('filterPrice').value;
+  let res = PRODUCTS.filter(p=>{
+    const matchesQ = q==='' || (p.brand + ' ' + p.model).toLowerCase().includes(q);
+    let matchesPrice = true;
+    if(price !== 'all'){
+      if(price==='0-999') matchesPrice = p.price <= 999;
+      if(price==='1000-1999') matchesPrice = p.price >=1000 && p.price <=1999;
+      if(price==='2000-3999') matchesPrice = p.price >=2000 && p.price <=3999;
+      if(price==='4000+') matchesPrice = p.price >=4000;
+    }
+    return matchesQ && matchesPrice;
+  });
+  renderProducts(res);
+}
+
+/* Cart logic (salva em localStorage) */
+function loadCart(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){ cart = JSON.parse(raw); } else cart = [];
+  }catch(e){ cart = [] }
+  renderCart();
+}
+function saveCart(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(cart)); }
+
+function addToCart(productId){
+  const p = PRODUCTS.find(x=>x.id===productId); if(!p) return;
+  const existing = cart.find(c=>c.id===p.id);
+  if(existing){
+    if(existing.qty < p.stock) existing.qty++;
+    else { alert('Estoque insuficiente'); return; }
+  } else {
+    cart.push({id:p.id,brand:p.brand,model:p.model,price:p.price,qty:1});
+  }
+  saveCart(); renderCart();
+}
+
+function removeFromCart(index){ cart.splice(index,1); saveCart(); renderCart(); }
+function changeQty(index,delta){
+  cart[index].qty += delta;
+  if(cart[index].qty <= 0) cart.splice(index,1);
+  saveCart(); renderCart();
+}
+
+function renderCart(){
+  const cartList = document.getElementById('cartList');
+  cartList.innerHTML = '';
+  if(cart.length===0){ cartList.innerHTML = '<em class="small">Carrinho vazio</em>'; updateTotal(); return; }
+  let total = 0;
+  cart.forEach((it,i)=>{
+    total += it.price * it.qty;
+    const div = document.createElement('div'); div.className='cart-item';
+    div.innerHTML = `
+      <div style="min-width:0">
+        <div style="font-weight:700">${it.brand} ${it.model}</div>
+        <div class="small">R$ ${br(it.price)} x ${it.qty} • R$ ${br(it.price*it.qty)}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="display:flex;gap:6px;justify-content:flex-end">
+          <button class="btn ghost" onclick="changeQty(${i},1)">+</button>
+          <button class="btn ghost" onclick="changeQty(${i},-1)">-</button>
+          <button class="btn ghost" onclick="removeFromCart(${i})">Remover</button>
+        </div>
+      </div>
+    `;
+    cartList.appendChild(div);
+  });
+  updateTotal(total);
+}
+
+function updateTotal(total = null){
+  if(total === null){
+    total = cart.reduce((s,it)=> s + it.price * it.qty, 0);
+  }
+  document.getElementById('totalPrice').textContent = 'R$ ' + br(total);
+}
+
+/* Checkout via WhatsApp */
+document.getElementById('checkoutBtn').addEventListener('click', ()=>{
+  if(cart.length===0){ alert('Seu carrinho está vazio.'); return; }
+  const name = document.getElementById('customerName').value.trim();
+  const note = document.getElementById('customerNote').value.trim();
+  let msg = '👋 Olá! Gostaria de fazer um pedido%0A';
+  if(name) msg += 'Cliente: ' + encodeURIComponent(name) + '%0A';
+  msg += '%0A';
+  let total = 0;
+  cart.forEach(it=>{
+    msg += encodeURIComponent(`${it.qty}x ${it.brand} ${it.model} - R$ ${br(it.price*it.qty)}`) + '%0A';
+    total += it.price*it.qty;
+  });
+  msg += '%0A' + encodeURIComponent('TOTAL: R$ ' + br(total)) + '%0A';
+  if(note) msg += '%0A' + encodeURIComponent('Observação: ') + encodeURIComponent(note) + '%0A';
+  msg += '%0A' + encodeURIComponent('Por favor confirmar disponibilidade e formas de pagamento.');
+  // Monta URL wa.me
+  const wa = 'https://wa.me/' + WHATS_NUMBER + '?text=' + msg;
+  window.open(wa, '_blank');
+});
+
+/* Funcionalidades adicionais */
+document.getElementById('clearCartBtn').addEventListener('click', ()=>{
+  if(confirm('Limpar o carrinho?')){ cart=[]; saveCart(); renderCart(); }
+});
+document.getElementById('downloadHtmlBtn').addEventListener('click', ()=>{
+  const doc = '<!doctype html>\\n' + document.documentElement.outerHTML;
+  const blob = new Blob([doc],{type:'text/html'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'loja_celulares_snapshot.html';
+  document.body.appendChild(a); a.click(); a.remove();
+});
+
+/* Detalhes do produto */
+function viewDetails(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  alert(`${p.brand} ${p.model}\\n\\nPreço: R$ ${br(p.price)}\\nEstoque: ${p.stock}\\nParcelas aproximadas:\\n3x R$ ${br(p.price/3)} • 6x R$ ${br(p.price/6)} • 12x R$ ${br(p.price/12)}`);
+}
+
+/* Atualiza link de contato (WhatsApp e tel exibidos) */
+function updateContactLinks(){
+  const w = document.getElementById('whatsLink'); const t = document.getElementById('telLink');
+  w.href = 'https://wa.me/' + WHATS_NUMBER;
+  w.textContent = 'WhatsApp: +' + WHATS_NUMBER;
+  t.href = 'tel:+' + WHATS_NUMBER;
+  // formato visual simples
+  t.textContent = '+' + WHATS_NUMBER.slice(0,2) + ' ' + WHATS_NUMBER.slice(2);
+}
+
+/* Inicialização */
+renderProducts(PRODUCTS);
+loadCart();
+updateContactLinks();
+
+/* Expor funções para botões inline */
+window.addToCart = addToCart;
+window.viewDetails = viewDetails;
+window.changeQty = changeQty;
+window.removeFromCart = removeFromCart;
+</script>
+</body>
+</html>
